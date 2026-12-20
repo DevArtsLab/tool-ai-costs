@@ -1,0 +1,36 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ai-costs"
+version = "0.2.0"
+description = "Per-call AI cost telemetry: sqlite ledger, response cache, per-feature daily budgets (DevArts Lab LAB-ADR-0003/0004)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "DevArts Lab" }]
+dependencies = []
+
+[project.scripts]
+ai-costs = "ai_costs.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "pyright>=1.1.350",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ai_costs"]
+
+[tool.pyright]
+typeCheckingMode = "strict"
+pythonVersion = "3.11"
+[[tool.pyright.executionEnvironments]]
+root = "tests"
+reportUnknownParameterType = "none"
+reportMissingParameterType = "none"
+reportUnknownArgumentType = "none"
+reportUnknownMemberType = "none"
+reportUnknownVariableType = "none"

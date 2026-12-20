@@ -1,0 +1,46 @@
+[
+  {
+    "name": "haiku-plain",
+    "model": "claude-haiku-4-5",
+    "usage": {
+      "input_tokens": 1000000,
+      "output_tokens": 1000000,
+      "cache_write_tokens": 0,
+      "cache_read_tokens": 0
+    },
+    "expected_cost_usd": 6.0
+  },
+  {
+    "name": "opus-cached-read",
+    "model": "claude-opus-4-5",
+    "usage": {
+      "input_tokens": 0,
+      "output_tokens": 100,
+      "cache_write_tokens": 0,
+      "cache_read_tokens": 1000000
+    },
+    "expected_cost_usd": 1.5075
+  },
+  {
+    "name": "prefix-dated-variant",
+    "model": "claude-sonnet-4-5-20250929",
+    "usage": {
+      "input_tokens": 1000000,
+      "output_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_read_tokens": 0
+    },
+    "expected_cost_usd": 3.0
+  },
+  {
+    "name": "unknown-model-null",
+    "model": "some-future-model",
+    "usage": {
+      "input_tokens": 1000000,
+      "output_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_read_tokens": 0
+    },
+    "expected_cost_usd": null
+  }
+]
