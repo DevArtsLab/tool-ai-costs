@@ -6,7 +6,7 @@ cache, per-feature daily budgets. Primary backend port per
 the API mirrors the TypeScript port (`create_meter`, `meter.call(...)`).
 
 ```python
-from ai_costs import create_meter, cacheable_system
+from ai_costs import create_meter
 
 meter = create_meter(db_path="ai-costs.sqlite", limits={"feature": 5.0})
 out = meter.call(
@@ -14,6 +14,6 @@ out = meter.call(
     provider="openrouter",
     model="openrouter/free",
     request_body=params,
-    execute=lambda: client.messages.create(**params),
+    execute=lambda: client.chat.completions.create(**params),
 )
 ```

@@ -7,13 +7,14 @@ Implements foundation `decisions/LAB-ADR-0003-ai-cost-telemetry.md`.
 Two ports share one contract (sqlite schema + cache-key digest), per
 `decisions/LAB-ADR-0004-language-and-type-safety.md`:
 
-- TypeScript (Node >= 22.18, `node:sqlite`): `src/`, published as
-  `@devartslab/ai-costs`. Build: `pnpm build` -> `dist/`.
-- Python (>= 3.11, stdlib `sqlite3`, pyright strict): `python/`,
-  package `ai-costs`. Test: `cd python && uv run --with pytest pytest`.
+- TypeScript (`node:sqlite`): `src/`, consumed as `@devartslab/ai-costs`
+  (engine pin in `package.json`). Build: `pnpm build` -> `dist/`.
+- Python (stdlib `sqlite3`): `python/`, package `ai-costs` (runtime floor
+  and strict typechecking declared in `python/pyproject.toml`).
+  Test: `cd python && uv run --with pytest pytest`.
 - `conformance/`: golden vectors both ports must pass. The contract
-  itself lives in `foundation/reference/ai-cost-telemetry-contract.md`
-  (`SCHEMA_VERSION = 1`, enforced via sqlite `PRAGMA user_version`).
+  itself lives in `foundation/reference/ai-cost-telemetry-contract.md`,
+  enforced via sqlite `PRAGMA user_version`.
 
 ## What it does
 
