@@ -1,0 +1,34 @@
+{
+  "name": "@devartslab/ai-costs",
+  "version": "0.2.0",
+  "description": "Per-call AI cost telemetry: logging ledger, model routing, response caching, per-feature daily budgets (foundation LAB-ADR-0003, LAB-ADR-0004)",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "ai-costs": "./bin/ai-costs.js"
+  },
+  "files": [
+    "dist",
+    "bin"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/*.test.ts",
+    "prepare": "pnpm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.0",
+    "typescript": "^5.9.0"
+  },
+  "packageManager": "pnpm@12.18.0",
+  "license": "MIT"
+}

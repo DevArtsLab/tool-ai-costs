@@ -1,0 +1,33 @@
+# macOS
+.DS_Store
+
+# ai-config local overrides and artifacts
+.agents/config.local.json
+.agents/mcp-config.local.json
+.agents/.ai-config-lock.json
+.agents/skill-conflicts/
+
+# secrets / env
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+!.dev.vars.example.jinja
+
+# generated / deploy
+node_modules/
+.next/
+out/
+dist/
+.wrangler/
+*.sqlite
+*.sqlite-*
+
+# Python port
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.venv/
+uv.lock
