@@ -6,9 +6,10 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   test:
     name: test
     uses: DevArtsLab/tool-pr-automation/.github/workflows/ci.yml@v1-canary
-    secrets:
-      LAB_AUTOMATION_PRIVATE_KEY: ${{ secrets.LAB_AUTOMATION_PRIVATE_KEY }}
