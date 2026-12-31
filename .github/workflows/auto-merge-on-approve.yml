@@ -1,6 +1,4 @@
-# stub-schema: 1
-# canary cohort pins the moving v1-canary tag on purpose: every hub release
-# lands here first under the bake gate (see research reusable-workflows-migration plan)
+# stub-schema: 2
 name: auto-merge-on-approve
 
 on:
