@@ -19,7 +19,7 @@
 | `project.json`        | Workspace registry entry (slug, secrets)                                                                     |
 | `.copier-answers.yml` | Blueprint render state                                                                                       |
 | `.dev.vars.example`   | Local config template; never real secrets                                                                    |
-| `.env.example`        | Optional env defaults (`AI_COSTS_DB`, `AI_COSTS_ROUTING`)                                                    |
+| `.env.example`        | Optional env defaults (`AI_COSTS_DB`, `AI_COSTS_ROUTING`, `AI_COSTS_SINK_URL`, `AI_COSTS_SOURCE`)              |
 | `.github/`            | Dependabot config (npm ecosystem)                                                                            |
 | `scripts/`            | `bootstrap.sh` env-store link                                                                                |
 | `package.json`        | `@devartslab/ai-costs` package manifest, engine pin                                                          |
