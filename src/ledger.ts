@@ -110,6 +110,18 @@ export function openLedger(path = "ai-costs.sqlite"): Ledger {
         e.status ?? "ok",
         e.error ?? null,
       );
+      const sink = process.env.AI_COSTS_SINK_URL;
+      if (sink) {
+        void fetch(`${sink}/v1/calls`, {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({
+            source: process.env.AI_COSTS_SOURCE ?? "tool-ai-costs",
+            ...e,
+          }),
+          signal: AbortSignal.timeout(2000),
+        }).catch(() => { });
+      }
     },
     // USD spent by one feature since UTC midnight.
     spendToday(feature) {
