@@ -85,6 +85,33 @@ export function openLedger(path = "ai-costs.sqlite"): Ledger {
   db.exec(SCHEMA);
   if (version === 0) db.exec(`PRAGMA user_version = ${SCHEMA_VERSION}`);
 
+  const sink = process.env.AI_COSTS_SINK_URL;
+  // Serialized best-effort POST queue: one socket in flight, aborted on close().
+  let sendChain = Promise.resolve();
+  let inFlight: AbortController | null = null;
+  let closed = false;
+  const enqueue = (body: unknown) => {
+    sendChain = sendChain.then(async () => {
+      if (closed) return;
+      inFlight = new AbortController();
+      const timer = setTimeout(() => inFlight!.abort(), 2000);
+      timer.unref();
+      try {
+        await fetch(`${sink}/v1/calls`, {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify(body),
+          signal: inFlight.signal,
+        });
+      } catch {
+        // best effort: sink outages never block the ledger
+      } finally {
+        clearTimeout(timer);
+        inFlight = null;
+      }
+    });
+  };
+
   const insert = db.prepare(`
     INSERT INTO ai_calls
       (feature, customer, provider, model, input_tokens, output_tokens,
@@ -110,6 +137,25 @@ export function openLedger(path = "ai-costs.sqlite"): Ledger {
         e.status ?? "ok",
         e.error ?? null,
       );
+      // Wire format uses the contract's snake_case column names, not CallEntry.
+      if (sink) {
+        enqueue({
+          source: process.env.AI_COSTS_SOURCE ?? "tool-ai-costs",
+          feature: e.feature,
+          customer: e.customer ?? null,
+          provider: e.provider,
+          model: e.model,
+          input_tokens: e.inputTokens ?? null,
+          output_tokens: e.outputTokens ?? null,
+          cache_write_tokens: e.cacheWriteTokens ?? 0,
+          cache_read_tokens: e.cacheReadTokens ?? 0,
+          cost_usd: e.costUsd ?? null,
+          cache_hit: e.cacheHit ? 1 : 0,
+          latency_ms: e.latencyMs ?? null,
+          status: e.status ?? "ok",
+          error: e.error ?? null,
+        });
+      }
     },
     // USD spent by one feature since UTC midnight.
     spendToday(feature) {
@@ -138,6 +184,8 @@ export function openLedger(path = "ai-costs.sqlite"): Ledger {
         .all(days) as unknown as ReportRow[];
     },
     close() {
+      closed = true;
+      inFlight?.abort();
       db.close();
     },
   };
